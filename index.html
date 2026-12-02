@@ -6,8 +6,8 @@
 <title>Carlos León Velásquez — Ingeniero de Sistemas & Arquitecto de Software</title>
 <meta name="description" content="Carlos Roberto León Velásquez — Ingeniero de Sistemas colegiado, Líder de Proyectos TI, Arquitecto de Software y Full-Stack Developer. 10+ años en transformación digital. Chiclayo, Perú.">
 <meta name="author" content="Carlos Roberto León Velásquez">
-<meta name="theme-color" content="#000000">
-<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#F4F7F7">
+<meta name="color-scheme" content="light dark">
 
 <!-- Open Graph / redes sociales -->
 <meta property="og:type" content="profile">
@@ -21,6 +21,10 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='28' fill='%2300ACAC'%3ECL%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="assets/avatar.jpg">
 
+<script>
+  // Aplica el tema guardado antes de pintar (claro por defecto)
+  try{ if (localStorage.getItem('leonid-theme') === 'dark') document.documentElement.dataset.theme = 'dark'; }catch(e){}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=Roboto+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -49,28 +53,58 @@
 </script>
 
 <style>
+  /* Tema claro (por defecto) */
   :root{
-    --bg:#000000;
-    --bg-2:#0a0a0a;
-    --panel:#1a1a1a;
-    --panel-2:#242424;
-    --line:rgba(166,167,162,0.22);
-    --accent:#00ACAC;
-    --accent-light:#3FC7C7;
-    --accent-soft:rgba(0,172,172,0.08);
-    --text:#DFDEDC;
-    --text-dim:#A6A7A2;
-    --text-dimmer:#8a8b86;
+    color-scheme:light;
+    --bg:#F4F7F7;
+    --bg-2:#FFFFFF;
+    --panel:#FFFFFF;
+    --panel-2:#EEF6F6;
+    --line:rgba(20,52,52,0.12);
+    --accent:#008A8A;
+    --accent-light:#007373;
+    --accent-soft:rgba(0,138,138,0.08);
+    --on-accent:#FFFFFF;
+    --text:#152321;
+    --text-dim:#465553;
+    --text-dimmer:#677573;
+    --glow-1:rgba(0,172,172,0.16);
+    --glow-2:rgba(63,199,199,0.12);
+    --nav-bg:rgba(244,247,247,0.85);
+    --shadow:0 1px 2px rgba(20,52,52,0.05), 0 4px 14px rgba(20,52,52,0.05);
+    --shadow-hover:0 2px 4px rgba(20,52,52,0.06), 0 10px 24px rgba(0,138,138,0.12);
     --radius:14px;
     --ease-out:cubic-bezier(.22,1,.36,1);
+  }
+  /* Tema oscuro (opcional) */
+  :root[data-theme="dark"]{
+    color-scheme:dark;
+    --bg:#0B0F0F;
+    --bg-2:#111717;
+    --panel:#161D1D;
+    --panel-2:#1E2828;
+    --line:rgba(166,190,188,0.16);
+    --accent:#00ACAC;
+    --accent-light:#3FC7C7;
+    --accent-soft:rgba(0,172,172,0.10);
+    --on-accent:#031414;
+    --text:#E4E8E7;
+    --text-dim:#A9B3B1;
+    --text-dimmer:#879391;
+    --glow-1:rgba(0,172,172,0.14);
+    --glow-2:rgba(0,172,172,0.07);
+    --nav-bg:rgba(11,15,15,0.8);
+    --shadow:none;
+    --shadow-hover:none;
   }
   *{box-sizing:border-box; margin:0; padding:0;}
   html{scroll-behavior:smooth; scroll-padding-top:64px;}
   body{
     background:
-      radial-gradient(1200px 600px at 15% -10%, rgba(0,172,172,0.14), transparent 60%),
-      radial-gradient(900px 500px at 100% 0%, rgba(0,172,172,0.07), transparent 55%),
+      radial-gradient(1200px 600px at 15% -10%, var(--glow-1), transparent 60%),
+      radial-gradient(900px 500px at 100% 0%, var(--glow-2), transparent 55%),
       var(--bg);
+    transition:background-color .25s ease, color .25s ease;
     color:var(--text);
     font-family:'Roboto', system-ui, sans-serif;
     line-height:1.55;
@@ -80,7 +114,7 @@
   a{color:inherit;}
   :focus-visible{outline:2px solid var(--accent-light); outline-offset:3px; border-radius:6px;}
   .wrap{max-width:680px; margin:0 auto; padding:0 20px 60px;}
-  .skip{position:absolute; left:-999px; top:8px; background:var(--accent); color:#031414; padding:8px 12px; border-radius:8px; z-index:50; font-weight:700; text-decoration:none;}
+  .skip{position:absolute; left:-999px; top:8px; background:var(--accent); color:var(--on-accent); padding:8px 12px; border-radius:8px; z-index:50; font-weight:700; text-decoration:none;}
   .skip:focus{left:8px;}
 
   /* ---------- signature band ---------- */
@@ -134,12 +168,14 @@
     display:flex; align-items:center; gap:10px; padding:13px 14px; min-height:56px;
     background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
     text-decoration:none; color:var(--text); font-size:13.5px; font-weight:500;
-    transition:border-color .18s ease, transform .18s var(--ease-out), background .18s ease;
+    box-shadow:var(--shadow);
+    transition:border-color .18s ease, transform .18s var(--ease-out), background .18s ease, box-shadow .18s ease;
   }
-  .c-btn:hover{border-color:var(--accent); background:var(--panel-2); transform:translateY(-1px);}
+  .c-btn:hover{border-color:var(--accent); background:var(--panel-2); transform:translateY(-1px); box-shadow:var(--shadow-hover);}
   .c-btn:active{transform:scale(.98);}
   .c-btn i{flex:none; width:18px; font-size:16px; color:var(--accent-light); text-align:center;}
-  .c-btn.wa i{color:#25D366;}
+  .c-btn.wa i{color:#1FA855;}
+  :root[data-theme="dark"] .c-btn.wa i{color:#25D366;}
   .c-btn .label{display:flex; flex-direction:column; gap:1px; overflow:hidden; min-width:0;}
   .c-btn .label small{color:var(--text-dimmer); font-size:10.5px; font-family:'Roboto Mono',monospace; letter-spacing:.05em; text-transform:uppercase;}
   .c-btn .label strong{font-weight:500; font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
@@ -151,16 +187,29 @@
     padding:14px; border-radius:var(--radius); font-weight:700; font-size:13.5px; cursor:pointer;
     font-family:inherit; transition:filter .18s ease, transform .18s var(--ease-out), border-color .18s ease;
   }
-  .save-btn{background:linear-gradient(135deg, var(--accent) 0%, #007878 100%); color:#031414; border:none;}
+  .save-btn{background:linear-gradient(135deg, var(--accent) 0%, #006767 100%); color:var(--on-accent); border:none; box-shadow:var(--shadow);}
   .save-btn:hover{filter:brightness(1.08); transform:translateY(-1px);}
-  .ghost-btn{background:transparent; color:var(--text); border:1px solid var(--line); flex:0 0 auto; padding:14px 18px;}
+  .ghost-btn{background:var(--panel); color:var(--text); border:1px solid var(--line); flex:0 0 auto; padding:14px 18px; box-shadow:var(--shadow);}
+
+  /* ---------- selector de tema ---------- */
+  .theme-toggle{
+    position:fixed; top:14px; right:14px; z-index:30; width:40px; height:40px; border-radius:50%;
+    display:grid; place-items:center; cursor:pointer; font-size:15px;
+    background:var(--panel); color:var(--text); border:1px solid var(--line); box-shadow:var(--shadow);
+    transition:transform .18s var(--ease-out), border-color .18s ease;
+  }
+  .theme-toggle:hover{border-color:var(--accent); transform:rotate(-12deg);}
+  .theme-toggle:active{transform:scale(.94);}
+  .theme-toggle .fa-sun{display:none;}
+  :root[data-theme="dark"] .theme-toggle .fa-sun{display:inline;}
+  :root[data-theme="dark"] .theme-toggle .fa-moon{display:none;}
   .ghost-btn:hover{border-color:var(--accent); transform:translateY(-1px);}
   .save-btn:active, .ghost-btn:active{transform:scale(.98);}
 
   /* ---------- sticky section nav ---------- */
   .sec-nav{
-    position:sticky; top:0; z-index:20; margin:34px -20px 0; padding:10px 20px;
-    background:rgba(0,0,0,0.78); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    position:sticky; top:0; z-index:20; margin:34px -20px 0; padding:10px 64px 10px 20px;
+    background:var(--nav-bg); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
     border-bottom:1px solid var(--line);
     display:flex; gap:6px; overflow-x:auto; scrollbar-width:none;
   }
@@ -200,7 +249,7 @@
   .proj p a{color:var(--accent-light);}
   .proj .stack{margin-top:11px; display:flex; flex-wrap:wrap; gap:6px;}
   .proj .stack span{font-size:11px; font-family:'Roboto Mono', monospace; color:var(--accent-light); background:var(--accent-soft); padding:4px 9px; border-radius:6px;}
-  .badge{display:inline-block; margin-left:6px; vertical-align:2px; font-family:'Roboto Mono',monospace; font-size:10px; letter-spacing:.04em; text-transform:uppercase; color:#031414; background:var(--accent); padding:2px 7px; border-radius:20px; font-weight:600;}
+  .badge{display:inline-block; margin-left:6px; vertical-align:2px; font-family:'Roboto Mono',monospace; font-size:10px; letter-spacing:.04em; text-transform:uppercase; color:var(--on-accent); background:var(--accent); padding:2px 7px; border-radius:20px; font-weight:600;}
 
   /* details / logros */
   details.more{margin-top:10px;}
@@ -224,7 +273,7 @@
 
   /* ---------- QR dialog ---------- */
   dialog.qr{margin:auto; border:1px solid var(--line); border-radius:18px; background:var(--bg-2); color:var(--text); padding:24px; width:min(92vw, 320px); text-align:center;}
-  dialog.qr::backdrop{background:rgba(0,0,0,0.7); backdrop-filter:blur(4px);}
+  dialog.qr::backdrop{background:rgba(8,24,24,0.45); backdrop-filter:blur(4px);}
   dialog.qr h2{font-size:16px; font-weight:600;}
   dialog.qr p{font-size:12.5px; color:var(--text-dim); margin-top:4px;}
   #qrBox{background:#fff; padding:12px; border-radius:12px; margin:16px auto 0; width:fit-content; min-width:224px; min-height:224px; display:grid; place-items:center; color:#333; font-size:12px;}
@@ -258,7 +307,7 @@
   @media print{
     :root{--text:#111; --text-dim:#333; --text-dimmer:#555; --line:#ccc; --accent:#007878; --accent-light:#007878; --accent-soft:transparent; --bg:#fff; --panel:#fff;}
     body{background:#fff;}
-    .step-band, .sec-nav, .save-row, .avatar-wrap::before, footer a, .skip{display:none !important;}
+    .step-band, .sec-nav, .save-row, .theme-toggle, .avatar-wrap::before, footer a, .skip{display:none !important;}
     .sec{margin-top:28px;}
     .proj{break-inside:avoid;}
     .c-btn{border:none; padding:4px 0; min-height:0;}
@@ -268,6 +317,9 @@
 <body>
 
 <a class="skip" href="#perfil">Saltar al contenido</a>
+<button class="theme-toggle" type="button" id="themeBtn" aria-label="Cambiar a modo oscuro">
+  <i class="fa-solid fa-moon" aria-hidden="true"></i><i class="fa-solid fa-sun" aria-hidden="true"></i>
+</button>
 <div class="step-band" aria-hidden="true"></div>
 
 <div class="wrap">
@@ -699,6 +751,22 @@
 (function(){
   const PAGE_URL = location.href.split('#')[0];
   const $ = (s) => document.querySelector(s);
+
+  // ---- Tema claro / oscuro ----
+  const root = document.documentElement;
+  const themeBtn = $('#themeBtn');
+  function syncThemeUI(){
+    const dark = root.dataset.theme === 'dark';
+    themeBtn.setAttribute('aria-label', dark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
+    document.querySelector('meta[name="theme-color"]').content = dark ? '#0B0F0F' : '#F4F7F7';
+  }
+  syncThemeUI();
+  themeBtn.addEventListener('click', () => {
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try{ localStorage.setItem('leonid-theme', next); }catch(e){}
+    syncThemeUI();
+  });
 
   function toast(msg){
     const t = $('#toast');
